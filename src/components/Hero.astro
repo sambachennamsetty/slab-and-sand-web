@@ -50,6 +50,11 @@ const first = stages[0];
 
     <!-- Intro -->
     <div data-intro class="absolute max-lg:inset-x-0 max-lg:bottom-0 max-lg:px-5 md:max-lg:px-10 hero-cover max-lg:top-[calc(76px+min(100vw,44svh))] lg:inset-x-auto lg:bottom-auto lg:top-[22svh] lg:max-w-[36rem] lg:left-[max(2rem,calc((100vw-80rem)/2+2rem))]">
+      <!-- Phones and iPads: scroll hint sits on the bottom edge of the photo, always visible on the first screen -->
+      <span class="absolute bottom-full left-1/2 z-10 mb-2 inline-flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full bg-page/90 py-1.5 pl-2.5 pr-3.5 text-[0.8rem] font-medium text-ink shadow-[0_6px_20px_-8px_rgb(var(--shadow)/0.45)] backdrop-blur-sm lg:hidden">
+        <span class="relative block h-6 w-[14px] rounded-full border border-ink/40" aria-hidden="true"><span class="absolute left-1/2 top-1 h-1 w-[2px] -translate-x-1/2 rounded-full bg-muted motion-safe:animate-bounce"></span></span>
+        {hero.scrollHint}
+      </span>
       <p class="eyebrow mb-3 text-accent lg:mb-5">{hero.eyebrow}</p>
       <h1 class="font-display text-[clamp(2.3rem,10.5vw,3rem)] leading-[1.02] max-lg:[@media(max-height:620px)]:text-[1.9rem] md:text-[3.6rem] lg:text-[clamp(3rem,5.2vw,4.6rem)] lg:leading-[0.98]">
         <span class="text-primary">{hero.titleSoft}</span> {hero.titleStrong}<br />
@@ -60,7 +65,7 @@ const first = stages[0];
         <a href="#enquiry" class="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3.5 font-medium text-on-primary transition-colors duration-200 hover:bg-primary-hover">
           {hero.cta} <Icon name="arrow" class="size-[18px]" />
         </a>
-        <span class="inline-flex items-center gap-2 rounded-full bg-page/85 py-1.5 pl-2 pr-4 text-sm font-medium text-ink backdrop-blur-sm">
+        <span class="hidden items-center gap-2 rounded-full bg-page/85 py-1.5 pl-2 pr-4 text-sm font-medium text-ink backdrop-blur-sm lg:inline-flex">
           <span class="relative block h-8 w-[18px] rounded-full border border-ink/40" aria-hidden="true"><span class="absolute left-1/2 top-1.5 h-1.5 w-[3px] -translate-x-1/2 rounded-full bg-muted motion-safe:animate-bounce"></span></span>
           {hero.scrollHint}
         </span>

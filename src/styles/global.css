@@ -267,5 +267,3 @@ details[open] .chev {
 @keyframes pkg-in { from { opacity: 0; transform: translateY(10px); } }
 @media (prefers-reduced-motion: reduce) { .pkg-panel:not([hidden]) { animation: none; } }
 
-/* Area slider on the dark band card */
-.pkg-range { accent-color: var(--sun); height: 1.5rem; cursor: pointer; }

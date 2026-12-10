@@ -3,12 +3,12 @@ import { faqs } from '../content';
 import Icon from './Icon.astro';
 ---
 <section id="faq" class="bg-page">
-  <div class="mx-auto grid max-w-7xl gap-10 px-5 pb-20 md:px-8 md:pb-28 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
-    <div data-reveal>
+  <div class="mx-auto max-w-7xl px-5 pb-20 md:px-8 md:pb-28">
+    <div class="mx-auto max-w-3xl text-center" data-reveal>
       <p class="eyebrow text-accent">Questions</p>
-      <h2 class="mt-4 font-display text-[clamp(2rem,5vw,3.5rem)] leading-[1.02]">What families <span class="text-primary">ask us first.</span></h2>
+      <h2 class="mt-4 font-display text-[clamp(2.4rem,6vw,4.25rem)] font-semibold leading-[1.02] tracking-[-0.01em]">What families <span class="text-primary">ask us first.</span></h2>
     </div>
-    <div class="divide-y divide-ink/10 border-y border-ink/10">
+    <div class="mx-auto mt-10 max-w-3xl divide-y divide-ink/10 border-y border-ink/10 md:mt-14">
       {faqs.map((f, i) => (
         <details class="group py-2" data-reveal style={`--i:${i}`}>
           <summary class="flex items-center justify-between gap-6 py-4 font-display text-xl leading-snug md:text-2xl">

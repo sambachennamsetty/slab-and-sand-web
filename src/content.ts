@@ -169,13 +169,11 @@ type Pkg = {
   price: number;
   tagline: string;
   featured: boolean;
-  highlights: string[];
   specs: Record<SpecKey, string[]>;
 };
 
-export const packages: { note: string; estimateNote: string; items: Pkg[] } = {
+export const packages: { note: string; items: Pkg[] } = {
   note: 'Price per sq ft of built-up area, including GST. Final price depends on your plot, design and floors.', // PLACEHOLDER
-  estimateNote: 'Indicative estimate. Your itemised quote comes after a free site visit.',
   items: [
     {
       id: 'essential',
@@ -183,7 +181,6 @@ export const packages: { note: string; estimateNote: string; items: Pkg[] } = {
       price: 1950,
       tagline: 'Strong and simple, for a first home.',
       featured: false,
-      highlights: ['M20 concrete, Fe 550D steel', 'Vitrified tiles up to ₹50/sq ft', '10 ft ceiling'],
       specs: {
         design: ["2D plan", "Basic 3D elevation", "Approval help"],
         structure: ["Fe 550D steel", "53-grade cement", "M20 concrete", "9\"/4\" red bricks", "10 ft ceiling"],
@@ -203,7 +200,6 @@ export const packages: { note: string; estimateNote: string; items: Pkg[] } = {
       price: 2100,
       tagline: 'The balance most families choose.',
       featured: true,
-      highlights: ['M20 concrete, Fe 550D steel', 'Vitrified tiles up to ₹80/sq ft', 'Astral or equivalent pipes'],
       specs: {
         design: ["2D plan", "3D elevation", "Electrical + plumbing drawings", "Approval help"],
         structure: ["Fe 550D steel", "53-grade cement", "M20 concrete", "9\"/4\" red bricks", "10 ft ceiling"],
@@ -223,7 +219,6 @@ export const packages: { note: string; estimateNote: string; items: Pkg[] } = {
       price: 2200,
       tagline: 'Better finishes, more design freedom.',
       featured: false,
-      highlights: ['M25 concrete, Fe 550D steel', 'Large tiles up to ₹120/sq ft', 'UPVC windows, 10.5 ft ceiling'],
       specs: {
         design: ["2D plan", "Two 3D elevations", "Living + kitchen 3D", "Approval help"],
         structure: ["Fe 550D steel", "53-grade cement", "M25 concrete", "9\"/4\" red bricks", "10.5 ft ceiling"],
@@ -243,7 +238,6 @@ export const packages: { note: string; estimateNote: string; items: Pkg[] } = {
       price: 2300,
       tagline: 'Premium materials throughout.',
       featured: false,
-      highlights: ['M25 concrete, Fe 550D steel', 'Marble or wooden flooring options', 'Full 3D interiors, 11 ft ceiling'],
       specs: {
         design: ["2D plan", "Three 3D elevations", "Full 3D interiors", "Vastu review"],
         structure: ["Fe 550D steel", "53-grade cement", "M25 concrete", "9\"/4\" red bricks", "11 ft ceiling"],

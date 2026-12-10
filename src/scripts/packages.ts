@@ -1,23 +1,10 @@
-/** Packages section: switch package tabs, keep the area slider in sync, open/close all spec groups. */
-const lakh = (n: number) => `₹${(n / 1e5).toFixed(1)} lakh`;
+/** Packages section: switch package tabs, fill the form's Package field, open/close all spec groups. */
 
 export function initPackages() {
   const root = document.querySelector<HTMLElement>('[data-packages]');
   if (!root) return;
   const tabs = [...root.querySelectorAll<HTMLButtonElement>('[data-pkg-tab]')];
   const panels = [...root.querySelectorAll<HTMLElement>('[data-pkg-panel]')];
-  let area = 1500;
-
-  const paint = () => {
-    panels.forEach((panel) => {
-      const tab = tabs.find((t) => t.dataset.pkgTab === panel.dataset.pkgPanel)!;
-      const price = Number(tab.dataset.price);
-      panel.querySelector<HTMLInputElement>('[data-area]')!.value = String(area);
-      panel.querySelector('[data-area-out]')!.textContent = area.toLocaleString('en-IN');
-      panel.querySelector('[data-estimate]')!.textContent = lakh(price * area);
-    });
-  };
-
   const select = (tab: HTMLButtonElement, focus = false) => {
     tabs.forEach((t) => {
       const on = t === tab;
@@ -40,13 +27,6 @@ export function initPackages() {
         select(tabs[e.key === 'Home' ? 0 : tabs.length - 1], true);
       }
     });
-  });
-
-  root.addEventListener('input', (e) => {
-    const el = e.target as HTMLInputElement;
-    if (!el.matches('[data-area]')) return;
-    area = Number(el.value);
-    paint();
   });
 
   // "Get a quote for Comfort" fills the Package field in the enquiry form
