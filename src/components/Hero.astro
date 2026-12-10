@@ -1,0 +1,83 @@
+---
+import { hero, stages } from '../content';
+import Icon from './Icon.astro';
+const data = JSON.stringify(stages.map(({ no, title, line }) => ({ no, title, line })));
+const first = stages[0];
+---
+<section id="build" class="stage bg-cream" style="height: 600svh" data-stages={data} aria-label="Watch a home being built, stage by stage">
+  <div class="stage__pin">
+    <!-- Photo: a rounded panel on phones, full-bleed from tablet up -->
+    <div class="absolute inset-x-3 top-[72px] h-[50svh] max-md:[@media(max-height:700px)]:h-[40svh] overflow-hidden rounded-[24px] bg-sand md:inset-0 md:h-auto md:rounded-none">
+      <div data-camera class="absolute inset-0 origin-[62%_60%] will-change-transform" style="transform: scale(1.02)">
+        {stages.map((s, k) => (
+          <picture>
+            <source media="(max-width: 767px)" srcset={`/images/build/stage-${k + 1}-960.webp`} type="image/webp" />
+            <img
+              data-frame
+              src={`/images/build/stage-${k + 1}-1920.webp`}
+              alt={k === stages.length - 1 ? s.alt : ''}
+              aria-hidden={k === stages.length - 1 ? undefined : 'true'}
+              width="1920" height="1080"
+              class="absolute inset-0 size-full object-cover object-[64%_55%] md:object-[60%_50%]"
+              style={`opacity: ${k === 0 ? 1 : 0}`}
+              loading={k < 2 ? 'eager' : 'lazy'}
+              fetchpriority={k === 0 ? 'high' : 'auto'}
+              decoding="async"
+            />
+          </picture>
+        ))}
+      </div>
+      <!-- Paper wash behind the headline on larger screens (the sky is already pale) -->
+      <div class="pointer-events-none absolute inset-0 hidden bg-[linear-gradient(100deg,rgb(247_242_233/0.86)_0%,rgb(247_242_233/0.55)_30%,rgb(247_242_233/0)_52%)] md:block" aria-hidden="true"></div>
+    </div>
+
+    <!-- Intro -->
+    <div data-intro class="absolute inset-x-5 top-[calc(50svh+94px)] max-md:[@media(max-height:700px)]:top-[calc(40svh+90px)] md:inset-x-auto md:bottom-auto md:left-8 md:top-[22svh] md:max-w-[36rem] lg:left-[max(2rem,calc((100vw-80rem)/2+2rem))]">
+      <p class="eyebrow mb-3 text-brick md:mb-5">{hero.eyebrow}</p>
+      <h1 class="font-display text-[clamp(1.9rem,7.6vw,2.4rem)] leading-[1.02] md:text-[clamp(3rem,5.2vw,4.6rem)] md:leading-[0.98]">
+        <span class="text-concrete/70">{hero.titleSoft}</span> {hero.titleStrong}<br />
+        <span class="text-concrete/70">{hero.titleSoft2}</span> {hero.titleStrong2}
+      </h1>
+      <p class="mt-3 max-w-[30rem] text-[0.98rem] max-md:[@media(max-height:700px)]:hidden leading-relaxed text-concrete md:mt-6 md:text-lg">{hero.sub}</p>
+      <div class="mt-5 hidden flex-wrap items-center gap-x-6 gap-y-3 md:mt-8 md:flex">
+        <a href="#enquiry" class="inline-flex items-center gap-2 rounded-full bg-earth px-6 py-3.5 font-medium text-cream transition-colors duration-200 hover:bg-earth-hover">
+          {hero.cta} <Icon name="arrow" class="size-[18px]" />
+        </a>
+        <span class="hidden items-center gap-2 text-sm text-concrete md:inline-flex">
+          <span class="relative block h-8 w-[18px] rounded-full border border-concrete/50" aria-hidden="true"><span class="absolute left-1/2 top-1.5 h-1.5 w-[3px] -translate-x-1/2 rounded-full bg-concrete motion-safe:animate-bounce"></span></span>
+          {hero.scrollHint}
+        </span>
+      </div>
+    </div>
+
+    <!-- Stage card -->
+    <div data-card class="absolute inset-x-5 bottom-[88px] md:inset-x-auto md:bottom-8 md:left-8 md:w-[26rem] lg:left-[max(2rem,calc((100vw-80rem)/2+2rem))]" style="opacity: 0">
+      <div class="rounded-[24px] bg-cream/95 p-5 shadow-[0_1px_0_rgb(255_255_255/0.6)_inset,0_18px_50px_-20px_rgb(36_33_29/0.35)] md:rounded-[28px] md:p-7">
+        <div data-card-body class="flex items-start gap-4 md:gap-5">
+          <span data-no class="tabular font-display text-[3.2rem] font-medium leading-[0.85] text-brick md:text-[4.5rem]">{first.no}</span>
+          <div class="min-w-0 pt-1">
+            <p data-title class="font-display text-xl leading-tight md:text-2xl">{first.title}</p>
+            <p data-line class="mt-1.5 text-[0.95rem] leading-snug text-concrete">{first.line}</p>
+          </div>
+        </div>
+        <div class="relative mt-5 h-[3px] overflow-hidden rounded-full bg-sand" aria-hidden="true">
+          <div data-rail-fill class="absolute inset-0 origin-left bg-brick" style="transform: scaleX(0)"></div>
+        </div>
+        <ol class="mt-2.5 flex justify-between text-[0.7rem] tabular text-concrete/80" aria-label="Build stages">
+          {stages.map((s, k) => <li data-tick {...(k === 0 ? { 'data-done': '' } : {})} class="data-[done]:text-charcoal">{s.no}</li>)}
+        </ol>
+      </div>
+    </div>
+
+    <!-- Finale -->
+    <div data-finale class="absolute inset-x-5 bottom-[88px] md:inset-x-auto md:bottom-auto md:left-8 md:top-[26svh] md:max-w-[34rem] lg:left-[max(2rem,calc((100vw-80rem)/2+2rem))]" style="opacity: 0; visibility: hidden">
+      <p class="font-display text-[clamp(2.2rem,9vw,2.8rem)] leading-[1] md:text-[clamp(3.2rem,5.6vw,5rem)] md:leading-[0.95]">
+        {hero.finaleTitle} <span class="text-concrete/70">{hero.finaleTitleSoft}</span>
+      </p>
+      <p class="mt-3 text-concrete md:mt-5 md:text-lg">{hero.finaleSub}</p>
+      <a href="#enquiry" class="mt-5 inline-flex items-center gap-2 rounded-full bg-earth px-6 py-3.5 font-medium text-cream transition-colors duration-200 hover:bg-earth-hover md:mt-8">
+        {hero.cta} <Icon name="arrow" class="size-[18px]" />
+      </a>
+    </div>
+  </div>
+</section>

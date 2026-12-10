@@ -1,0 +1,30 @@
+---
+import { trust, stats } from '../content';
+import Icon from './Icon.astro';
+---
+<section id="trust" class="bg-charcoal text-cream">
+  <div class="mx-auto max-w-7xl px-5 py-20 md:px-8 md:py-28">
+    <div class="max-w-2xl" data-reveal>
+      <p class="eyebrow text-brass">Why families trust us</p>
+      <h2 class="mt-4 font-display text-[clamp(2rem,5vw,3.5rem)] leading-[1.02]">Your money, your materials, your home: <span class="text-cream/55">all visible.</span></h2>
+    </div>
+    <ul class="mt-12 grid gap-px overflow-hidden rounded-[28px] bg-cream/10 sm:grid-cols-2 lg:grid-cols-4 md:mt-16">
+      {trust.map((t, i) => (
+        <li class="bg-charcoal p-7 md:p-8" data-reveal style={`--i:${i}`}>
+          <Icon name={t.icon} class="size-8 text-brass" />
+          <h3 class="mt-6 font-display text-xl leading-snug">{t.title}</h3>
+          <p class="mt-2 text-[0.95rem] leading-relaxed text-cream/70">{t.text}</p>
+        </li>
+      ))}
+    </ul>
+    <dl class="mt-14 grid grid-cols-3 gap-4 border-t border-cream/12 pt-10 md:mt-20">
+      {stats.map((s, i) => (
+        <div data-reveal style={`--i:${i}`}>
+          <dt class="sr-only">{s.label}</dt>
+          <dd class="tabular font-display text-[clamp(2.6rem,8vw,5rem)] leading-none text-brass"><span data-count={s.value}>{s.value}</span>{s.suffix}</dd>
+          <dd class="mt-2 text-sm leading-snug text-cream/70 md:text-base" aria-hidden="true">{s.label}</dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+</section>
