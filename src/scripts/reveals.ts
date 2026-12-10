@@ -31,10 +31,11 @@ export function watchCounters(reduced: boolean) {
         const el = e.target as HTMLElement;
         const end = Number(el.dataset.count);
         if (reduced) { el.textContent = String(end); continue; }
-        const t0 = performance.now();
         const dur = 1200;
+        let t0 = -1; // start on the first frame: a frame's timestamp can be earlier than performance.now()
         const tick = (t: number) => {
-          const k = Math.min(1, (t - t0) / dur);
+          if (t0 < 0) t0 = t;
+          const k = Math.min(1, Math.max(0, (t - t0) / dur));
           el.textContent = String(Math.round(end * (1 - (1 - k) ** 3)));
           if (k < 1) requestAnimationFrame(tick);
         };
