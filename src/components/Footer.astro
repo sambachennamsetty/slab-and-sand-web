@@ -1,27 +1,27 @@
 ---
 import { site, nav } from '../content';
 ---
-<footer class="bg-charcoal pb-28 text-cream md:pb-0">
+<footer class="bg-band pb-28 text-on-band md:pb-0">
   <div class="mx-auto max-w-7xl px-5 py-16 md:px-8 md:py-20">
     <div class="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr]">
       <div>
-        <p class="font-display text-3xl">Slab <span class="text-brass">&amp;</span> Sand</p>
-        <p class="mt-2 text-cream/70">A product by {site.parent}</p>
-        <p class="mt-6 max-w-sm text-sm leading-relaxed text-cream/55">Home construction, architecture, interiors and waterproofing in {site.cities.join(', ')}.</p>
+        <p class="font-display text-3xl">Slab <span class="text-sun">&amp;</span> Sand</p>
+        <p class="mt-2 text-on-band/70">A product by {site.parent}</p>
+        <p class="mt-6 max-w-sm text-sm leading-relaxed text-on-band/55">Home construction, architecture, interiors and waterproofing in {site.cities.join(', ')}.</p>
       </div>
       <nav aria-label="Footer">
-        <p class="eyebrow text-brass">Explore</p>
-        <ul class="mt-4 space-y-2">{nav.map((n) => <li><a href={n.href} class="text-cream/80 hover:text-cream">{n.label}</a></li>)}</ul>
+        <p class="eyebrow text-on-band/75">Explore</p>
+        <ul class="mt-4 space-y-2">{nav.map((n) => <li><a href={n.href} class="text-on-band/80 hover:text-on-band">{n.label}</a></li>)}</ul>
       </nav>
       <div>
-        <p class="eyebrow text-brass">Contact</p>
-        <ul class="mt-4 space-y-2 text-cream/80">
-          <li><a href={site.phoneHref} class="hover:text-cream">{site.phone}</a></li>
-          <li><a href={`mailto:${site.email}`} class="hover:text-cream">{site.email}</a></li>
+        <p class="eyebrow text-on-band/75">Contact</p>
+        <ul class="mt-4 space-y-2 text-on-band/80">
+          <li><a href={site.phoneHref} class="hover:text-on-band">{site.phone}</a></li>
+          <li><a href={`mailto:${site.email}`} class="hover:text-on-band">{site.email}</a></li>
         </ul>
       </div>
     </div>
-    <div class="mt-14 flex flex-col gap-2 border-t border-cream/10 pt-6 text-xs text-cream/45 md:flex-row md:justify-between">
+    <div class="mt-14 flex flex-col gap-2 border-t border-on-band/10 pt-6 text-xs text-on-band/45 md:flex-row md:justify-between">
       <p>© {new Date().getFullYear()} {site.parent}. All rights reserved.</p>
       <p>Construction images on this page are illustrations.</p>
     </div>

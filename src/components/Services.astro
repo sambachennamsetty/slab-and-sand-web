@@ -2,29 +2,29 @@
 import { services, audience } from '../content';
 import Icon from './Icon.astro';
 ---
-<section id="services" class="bg-cream">
+<section id="services" class="bg-page">
   <div class="mx-auto max-w-7xl px-5 py-20 md:px-8 md:py-28">
     <div class="max-w-2xl" data-reveal>
-      <p class="eyebrow text-brick">Services</p>
-      <h2 class="mt-4 font-display text-[clamp(2rem,5vw,3.5rem)] leading-[1.02]">From the first drawing <span class="text-concrete/70">to the last coat of paint.</span></h2>
+      <p class="eyebrow text-accent">Services</p>
+      <h2 class="mt-4 font-display text-[clamp(2rem,5vw,3.5rem)] leading-[1.02]">From the first drawing <span class="text-muted/70">to the last coat of paint.</span></h2>
     </div>
     <ul class="mt-12 grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-4 md:mt-16">
       {services.map((s, i) => (
-        <li data-reveal style={`--i:${i}`} class="border-t border-charcoal/12 pt-6">
-          <Icon name={s.icon} class="size-7 text-brick" />
+        <li data-reveal style={`--i:${i}`} class="border-t border-ink/12 pt-6">
+          <Icon name={s.icon} class="size-7 text-accent" />
           <h3 class="mt-5 font-display text-2xl">{s.title}</h3>
-          <p class="mt-2 leading-relaxed text-concrete">{s.text}</p>
+          <p class="mt-2 leading-relaxed text-muted">{s.text}</p>
         </li>
       ))}
     </ul>
 
-    <div class="mt-24 grid gap-10 rounded-[28px] bg-sand p-7 md:mt-32 md:p-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16" data-reveal>
+    <div class="mt-24 grid gap-10 rounded-[28px] bg-tint p-7 md:mt-32 md:p-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16" data-reveal>
       <h2 class="font-display text-[clamp(1.8rem,4vw,2.8rem)] leading-[1.05]">{audience.title}</h2>
       <ul class="grid gap-6 sm:grid-cols-3">
         {audience.items.map((a) => (
           <li>
             <h3 class="font-display text-xl">{a.title}</h3>
-            <p class="mt-2 text-[0.95rem] leading-relaxed text-concrete">{a.text}</p>
+            <p class="mt-2 text-[0.95rem] leading-relaxed text-muted">{a.text}</p>
           </li>
         ))}
       </ul>

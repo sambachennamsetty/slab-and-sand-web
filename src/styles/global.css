@@ -2,18 +2,59 @@
 @import "@fontsource-variable/fraunces";
 @import "@fontsource-variable/inter";
 
-@theme {
-  --color-cream: #f7f2e9;
-  --color-sand: #eadfcb;
-  --color-sand-deep: #dccdb2;
-  --color-charcoal: #24211d;
-  --color-concrete: #6e665b;
-  --color-earth: #3d2a1e;
-  --color-earth-hover: #533a2a;
-  --color-brick: #a8502e;
-  --color-brass: #c9a46a;
-  --color-whatsapp: #1f7a4d;
+/* Colours live in :root (day) and [data-theme="dark"] (night); Tailwind reads them through these names. */
+:root {
+  color-scheme: light;
+  --page: #ffffff;
+  --tint: #eef4f0;
+  --ink: #16211b;
+  --muted: #56655c;
+  --primary: #1f5c3e;
+  --primary-hover: #174a31;
+  --on-primary: #ffffff;
+  --accent: #8a5a00;
+  --sun: #e8a317;
+  --band: #1f5c3e;
+  --on-band: #ffffff;
+  --whatsapp: #1f7a4d;
+  --danger: #b3261e;
+  --shadow: 22 33 27;
+}
+[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #111915;
+  --tint: #1a2520;
+  --ink: #e7eee9;
+  --muted: #a3b3aa;
+  --primary: #6fcf97;
+  --primary-hover: #8adba9;
+  --on-primary: #0b1a12;
+  --accent: #f2b634;
+  --sun: #f2b634;
+  --band: #0b2418;
+  --on-band: #e7eee9;
+  --whatsapp: #4cc287;
+  --danger: #f2b8b5;
+  --shadow: 0 0 0;
+}
 
+@theme inline {
+  --color-page: var(--page);
+  --color-tint: var(--tint);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-on-primary: var(--on-primary);
+  --color-accent: var(--accent);
+  --color-sun: var(--sun);
+  --color-band: var(--band);
+  --color-on-band: var(--on-band);
+  --color-whatsapp: var(--whatsapp);
+  --color-danger: var(--danger);
+}
+
+@theme {
   --font-display: "Fraunces Variable", Georgia, "Times New Roman", serif;
   --font-sans: "Inter Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
 
@@ -24,8 +65,9 @@
 
 html,
 body {
-  background: var(--color-cream);
-  color: var(--color-charcoal);
+  background: var(--page);
+  color: var(--ink);
+  transition: background-color 0.3s ease, color 0.3s ease;
   overflow-x: clip;
 }
 
@@ -54,7 +96,7 @@ body {
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-brick);
+  outline: 2px solid var(--primary);
   outline-offset: 3px;
   border-radius: 6px;
 }
@@ -122,4 +164,25 @@ details[open] .chev {
   html {
     scroll-behavior: auto;
   }
+}
+
+/* Light wash behind the hero headline on larger screens; follows day/night. */
+.hero-wash {
+  background: linear-gradient(
+    100deg,
+    color-mix(in srgb, var(--page) 88%, transparent) 0%,
+    color-mix(in srgb, var(--page) 58%, transparent) 30%,
+    transparent 52%
+  );
+}
+
+/* Day/night toggle shows the mode you'd switch to. */
+.theme-icon-sun { display: none; }
+[data-theme="dark"] .theme-icon-sun { display: block; }
+[data-theme="dark"] .theme-icon-moon { display: none; }
+
+/* Night: the header sits over a bright sky, so give it a dark glass until it turns solid. */
+[data-theme="dark"] [data-header]:not([data-solid]) {
+  background: color-mix(in srgb, var(--page) 72%, transparent);
+  backdrop-filter: blur(10px);
 }

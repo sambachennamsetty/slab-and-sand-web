@@ -2,21 +2,21 @@
 import { enquiry, site } from '../content';
 import Icon from './Icon.astro';
 const wa = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(site.whatsappText)}`;
-const field = 'mt-2 w-full rounded-2xl border border-charcoal/15 bg-cream px-4 py-3.5 text-base text-charcoal placeholder:text-concrete/60 transition-colors duration-200 hover:border-charcoal/30 focus:border-earth focus:outline-none';
+const field = 'mt-2 w-full rounded-2xl border border-ink/15 bg-page px-4 py-3.5 text-base text-ink placeholder:text-muted/60 transition-colors duration-200 hover:border-ink/30 focus:border-primary focus:outline-none';
 ---
-<section id="enquiry" class="bg-sand">
+<section id="enquiry" class="bg-tint">
   <div class="mx-auto grid max-w-7xl gap-12 px-5 py-20 md:px-8 md:py-28 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
     <div data-reveal>
-      <p class="eyebrow text-brick">Free site visit</p>
+      <p class="eyebrow text-accent">Free site visit</p>
       <h2 class="mt-4 font-display text-[clamp(2.2rem,5.5vw,4rem)] leading-[1]">{enquiry.title}</h2>
-      <p class="mt-5 max-w-md text-lg leading-relaxed text-concrete">{enquiry.sub}</p>
+      <p class="mt-5 max-w-md text-lg leading-relaxed text-muted">{enquiry.sub}</p>
       <div class="mt-8 flex flex-col gap-3 text-[0.98rem]">
-        <a href={site.phoneHref} class="inline-flex items-center gap-3 hover:text-brick"><Icon name="phone" class="size-5 text-brick" />{site.phone}</a>
-        <a href={wa} target="_blank" rel="noopener" class="inline-flex items-center gap-3 hover:text-brick"><Icon name="whatsapp" class="size-5 text-whatsapp" />Message us on WhatsApp</a>
-        <a href={`mailto:${site.email}`} class="inline-flex items-center gap-3 hover:text-brick"><Icon name="mail" class="size-5 text-brick" />{site.email}</a>
+        <a href={site.phoneHref} class="inline-flex items-center gap-3 hover:text-accent"><Icon name="phone" class="size-5 text-accent" />{site.phone}</a>
+        <a href={wa} target="_blank" rel="noopener" class="inline-flex items-center gap-3 hover:text-accent"><Icon name="whatsapp" class="size-5 text-whatsapp" />Message us on WhatsApp</a>
+        <a href={`mailto:${site.email}`} class="inline-flex items-center gap-3 hover:text-accent"><Icon name="mail" class="size-5 text-accent" />{site.email}</a>
       </div>
     </div>
-    <form data-enquiry data-success={enquiry.success} data-error={enquiry.error} class="rounded-[28px] bg-cream p-6 md:p-10" novalidate={false} data-reveal>
+    <form data-enquiry data-success={enquiry.success} data-error={enquiry.error} class="rounded-[28px] bg-page p-6 md:p-10" novalidate={false} data-reveal>
       <input type="checkbox" name="botcheck" class="hidden" tabindex="-1" autocomplete="off" />
       <div class="grid gap-5 sm:grid-cols-2">
         <label class="block text-sm font-medium">Your name
@@ -38,18 +38,18 @@ const field = 'mt-2 w-full rounded-2xl border border-charcoal/15 bg-cream px-4 p
             {enquiry.services.map((s) => <option>{s}</option>)}
           </select>
         </label>
-        <label class="block text-sm font-medium sm:col-span-2">Plot size <span class="font-normal text-concrete">(optional)</span>
+        <label class="block text-sm font-medium sm:col-span-2">Plot size <span class="font-normal text-muted">(optional)</span>
           <input name="plot_size" class={field} placeholder="150 sq yards" />
         </label>
-        <label class="block text-sm font-medium sm:col-span-2">Anything else? <span class="font-normal text-concrete">(optional)</span>
+        <label class="block text-sm font-medium sm:col-span-2">Anything else? <span class="font-normal text-muted">(optional)</span>
           <textarea name="message" rows="3" class={field} placeholder="G+1 house, want to start by March"></textarea>
         </label>
       </div>
-      <button type="submit" class="mt-7 inline-flex w-full items-center justify-center gap-2 rounded-full bg-earth px-6 py-4 font-medium text-cream transition-colors duration-200 hover:bg-earth-hover disabled:opacity-60 sm:w-auto">
+      <button type="submit" class="mt-7 inline-flex w-full items-center justify-center gap-2 rounded-full bg-primary px-6 py-4 font-medium text-on-primary transition-colors duration-200 hover:bg-primary-hover disabled:opacity-60 sm:w-auto">
         Request a free site visit <Icon name="arrow" class="size-[18px]" />
       </button>
-      <p data-status role="status" aria-live="polite" class="mt-4 min-h-6 text-sm data-[ok=false]:text-brick data-[ok=true]:text-whatsapp"></p>
-      <p class="text-xs leading-relaxed text-concrete">We only use your details to contact you about your home. No spam, no sharing.</p>
+      <p data-status role="status" aria-live="polite" class="mt-4 min-h-6 text-sm data-[ok=false]:text-danger data-[ok=true]:text-whatsapp"></p>
+      <p class="text-xs leading-relaxed text-muted">We only use your details to contact you about your home. No spam, no sharing.</p>
     </form>
   </div>
 </section>

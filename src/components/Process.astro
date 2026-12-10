@@ -1,21 +1,21 @@
 ---
 import { process } from '../content';
 ---
-<section id="process" class="bg-cream">
+<section id="process" class="bg-page">
   <div class="mx-auto grid max-w-7xl gap-12 px-5 py-20 md:px-8 md:py-28 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
     <div class="lg:sticky lg:top-28 lg:self-start" data-reveal>
-      <p class="eyebrow text-brick">How it works</p>
-      <h2 class="mt-4 font-display text-[clamp(2rem,5vw,3.5rem)] leading-[1.02]">Five steps. <span class="text-concrete/70">No guesswork.</span></h2>
-      <p class="mt-5 max-w-md text-lg leading-relaxed text-concrete">Every payment is tied to a finished, checked stage. You always know what you’re paying for, and what happens next.</p>
+      <p class="eyebrow text-accent">How it works</p>
+      <h2 class="mt-4 font-display text-[clamp(2rem,5vw,3.5rem)] leading-[1.02]">Five steps. <span class="text-muted/70">No guesswork.</span></h2>
+      <p class="mt-5 max-w-md text-lg leading-relaxed text-muted">Every payment is tied to a finished, checked stage. You always know what you’re paying for, and what happens next.</p>
     </div>
     <ol class="relative">
-      <span class="absolute bottom-6 left-[1.35rem] top-6 w-px bg-charcoal/12" aria-hidden="true"></span>
+      <span class="absolute bottom-6 left-[1.35rem] top-6 w-px bg-ink/12" aria-hidden="true"></span>
       {process.map((s, i) => (
         <li class="relative grid grid-cols-[2.75rem_1fr] gap-5 pb-10 last:pb-0" data-reveal style={`--i:${i}`}>
-          <span class="tabular relative z-10 grid size-11 place-items-center rounded-full border border-charcoal/15 bg-cream font-display text-brick">{s.no}</span>
+          <span class="tabular relative z-10 grid size-11 place-items-center rounded-full border border-ink/15 bg-page font-display text-accent">{s.no}</span>
           <div class="pt-1.5">
             <h3 class="font-display text-2xl leading-tight">{s.title}</h3>
-            <p class="mt-2 leading-relaxed text-concrete">{s.text}</p>
+            <p class="mt-2 leading-relaxed text-muted">{s.text}</p>
           </div>
         </li>
       ))}

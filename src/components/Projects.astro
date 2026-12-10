@@ -2,30 +2,30 @@
 import { projects, site } from '../content';
 import Icon from './Icon.astro';
 ---
-<section id="projects" class="bg-cream">
+<section id="projects" class="bg-page">
   <div class="mx-auto max-w-7xl px-5 pb-20 md:px-8 md:pb-28">
     <div class="grid gap-12 lg:grid-cols-2 lg:gap-20">
       <div data-reveal>
-        <p class="eyebrow text-brick">Our work</p>
-        <h2 class="mt-4 font-display text-[clamp(2rem,5vw,3.5rem)] leading-[1.02]">Homes we’re building <span class="text-concrete/70">near you.</span></h2>
-        <ul class="mt-10 divide-y divide-charcoal/10 border-y border-charcoal/10">
+        <p class="eyebrow text-accent">Our work</p>
+        <h2 class="mt-4 font-display text-[clamp(2rem,5vw,3.5rem)] leading-[1.02]">Homes we’re building <span class="text-muted/70">near you.</span></h2>
+        <ul class="mt-10 divide-y divide-ink/10 border-y border-ink/10">
           {projects.map((p, i) => (
             <li class="flex items-center justify-between gap-4 py-5" data-reveal style={`--i:${i}`}>
               <div>
                 <p class="font-display text-xl">{p.type}</p>
-                <p class="mt-0.5 flex items-center gap-1.5 text-sm text-concrete"><Icon name="pin" class="size-4" />{p.place}</p>
+                <p class="mt-0.5 flex items-center gap-1.5 text-sm text-muted"><Icon name="pin" class="size-4" />{p.place}</p>
               </div>
-              <span class:list={['rounded-full px-3 py-1 text-xs font-medium', p.status === 'Completed' ? 'bg-earth text-cream' : 'bg-sand text-earth']}>{p.status}</span>
+              <span class:list={['rounded-full px-3 py-1 text-xs font-medium', p.status === 'Completed' ? 'bg-primary text-on-primary' : 'bg-tint text-primary']}>{p.status}</span>
             </li>
           ))}
         </ul>
       </div>
-      <div id="areas" class="rounded-[28px] bg-earth p-7 text-cream md:p-10" data-reveal>
-        <p class="eyebrow text-brass">Areas we serve</p>
+      <div id="areas" class="rounded-[28px] bg-band p-7 text-on-band md:p-10" data-reveal>
+        <p class="eyebrow text-on-band/75">Areas we serve</p>
         <ul class="mt-6 space-y-1">
           {site.cities.map((c) => <li class="font-display text-[clamp(2.2rem,6vw,3.6rem)] leading-[1.1]">{c}</li>)}
         </ul>
-        <p class="mt-8 max-w-sm text-cream/70">Building somewhere nearby? Ask us. If we can’t take it on properly, we’ll tell you honestly.</p>
+        <p class="mt-8 max-w-sm text-on-band/70">Building somewhere nearby? Ask us. If we can’t take it on properly, we’ll tell you honestly.</p>
       </div>
     </div>
   </div>
