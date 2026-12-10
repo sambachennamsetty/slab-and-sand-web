@@ -1,4 +1,5 @@
 ---
+const B = import.meta.env.BASE_URL.replace(/\/?$/, '/'); // site may live in a sub-folder (GitHub Pages)
 import { hero, stages } from '../content';
 import Icon from './Icon.astro';
 const data = JSON.stringify(stages.map(({ no, title, line }) => ({ no, title, line })));
@@ -11,10 +12,10 @@ const first = stages[0];
       <div data-camera class="absolute inset-0 origin-[62%_60%] will-change-transform" style="transform: scale(1.02)">
         {stages.map((s, k) => (
           <picture>
-            <source media="(max-width: 767px)" srcset={`/images/build/stage-${k + 1}-m.webp`} type="image/webp" />
+            <source media="(max-width: 767px)" srcset={`${B}images/build/stage-${k + 1}-m.webp`} type="image/webp" />
             <img
               data-frame
-              src={`/images/build/stage-${k + 1}-1920.webp`}
+              src={`${B}images/build/stage-${k + 1}-1920.webp`}
               alt=""
               aria-hidden="true"
               width="1920" height="1080"
@@ -27,10 +28,10 @@ const first = stages[0];
         ))}
         <!-- Opening shot: the finished home, on top. Scrolling fades it away to the empty plot. -->
         <picture>
-          <source media="(max-width: 767px)" srcset={`/images/build/stage-${stages.length}-m.webp`} type="image/webp" />
+          <source media="(max-width: 767px)" srcset={`${B}images/build/stage-${stages.length}-m.webp`} type="image/webp" />
           <img
             data-opening
-            src={`/images/build/stage-${stages.length}-1920.webp`}
+            src={`${B}images/build/stage-${stages.length}-1920.webp`}
             alt={stages[stages.length - 1].alt}
             width="1920" height="1080"
             class="absolute inset-0 size-full object-cover object-center lg:object-[60%_50%]"
