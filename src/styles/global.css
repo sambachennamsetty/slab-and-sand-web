@@ -173,7 +173,29 @@ details[open] .chev {
   left: 0;
   right: 0;
   top: 64px;
-  height: min(100vw, 44svh);
+  /* phones: a little taller than square (barely crops the house), capped so the stage card fits below */
+  height: var(--hero-photo-h);
+}
+:root {
+  --hero-photo-h: min(110vw, calc(100svh - 364px));
+}
+/* Phones: the intro and closing text sit on a page-coloured panel that covers the lower photo,
+   so the opening shows a clean square of the house; when the text fades, the taller photo shows. */
+@media (max-width: 767px) {
+  .hero-cover {
+    background: var(--page);
+    padding-top: 0.75rem;
+  }
+  .hero-cover::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 100%;
+    height: 48px;
+    background: linear-gradient(180deg, transparent, var(--page));
+    pointer-events: none;
+  }
 }
 /* Phones: the photo stays clean (text sits below it); only its bottom edge fades into the page. */
 .hero-wash {
