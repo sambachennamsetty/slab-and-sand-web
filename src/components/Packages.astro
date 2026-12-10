@@ -1,49 +1,118 @@
 ---
-import { packages } from '../content';
+/**
+ * Packages: pick a package (option cards), see its price and a live cost estimate,
+ * then open any of the spec groups (Structure, Kitchen, ...) to read the brands and grades.
+ * Every package is rendered here; src/scripts/packages.ts only switches which one is shown.
+ */
+import { packages, specGroups } from '../content';
 import Icon from './Icon.astro';
+
+const first = packages.items.find((p) => p.featured) ?? packages.items[0];
+const AREA = 1500;
+const lakh = (n: number) => `₹${(n / 1e5).toFixed(1)} lakh`;
 ---
-<section id="packages" class="bg-tint">
+<section id="packages" class="relative overflow-hidden bg-tint" data-packages>
   <div class="mx-auto max-w-7xl px-5 py-20 md:px-8 md:py-28">
     <div class="flex flex-col justify-between gap-6 md:flex-row md:items-end" data-reveal>
       <div class="max-w-2xl">
         <p class="eyebrow text-accent">Construction packages</p>
-        <h2 class="mt-4 font-display text-[clamp(2rem,5vw,3.5rem)] leading-[1.02]">One price per sq ft. <span class="text-muted/70">Every brand written down.</span></h2>
+        <h2 class="mt-4 font-display text-[clamp(2.2rem,5.5vw,3.9rem)] leading-[1.02]">
+          One price per sq ft. <span class="text-primary">Every brand written down.</span>
+        </h2>
       </div>
       <p class="max-w-sm text-muted">{packages.note}</p>
     </div>
-    <div class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4 md:mt-16">
-      {packages.items.map((p, i) => (
-        <article class:list={['flex flex-col rounded-[28px] bg-page p-6 transition-transform duration-300 ease-[var(--ease-soft)] hover:-translate-y-1 md:p-7', p.featured && 'ring-2 ring-primary']} data-reveal style={`--i:${i}`}>
-          <div class="flex items-center justify-between">
-            <h3 class="font-display text-2xl">{p.name}</h3>
-            {p.featured && <span class="rounded-full bg-primary px-3 py-1 text-xs font-medium text-on-primary">Most chosen</span>}
-          </div>
-          <p class="mt-1 text-sm text-muted">{p.tagline}</p>
-          <p class="mt-6 flex items-baseline gap-1">
-            <span class="text-lg text-muted">₹</span>
-            <span class="tabular font-display text-5xl leading-none text-accent">{p.price}</span>
-            <span class="text-sm text-muted">/ sq ft</span>
-          </p>
-          <details class="group mt-6 border-t border-ink/10 pt-4">
-            <summary class="flex items-center justify-between gap-2 py-1 text-[0.95rem] font-medium">
-              What’s included <Icon name="chevron" class="chev size-5 transition-transform duration-300" />
-            </summary>
-            <div class="mt-3 space-y-4">
-              {p.specs.map((g) => (
-                <div>
-                  <p class="eyebrow text-[0.68rem] text-muted">{g.group}</p>
-                  <ul class="mt-2 space-y-1.5">
-                    {g.items.map((it) => <li class="flex gap-2 text-sm leading-snug"><Icon name="check" class="mt-0.5 size-4 shrink-0 text-accent" />{it}</li>)}
-                  </ul>
-                </div>
-              ))}
-            </div>
-          </details>
-          <a href="#enquiry" class:list={['mt-auto inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-[0.95rem] font-medium transition-colors duration-200', 'mt-6', p.featured ? 'bg-primary text-on-primary hover:bg-primary-hover' : 'border border-ink/20 hover:bg-ink/5']}>
-            Get a quote for {p.name}
-          </a>
-        </article>
-      ))}
+
+    <!-- Package picker -->
+    <div role="tablist" aria-label="Construction packages" class="mt-10 grid grid-cols-2 gap-3 md:mt-14 lg:grid-cols-4" data-reveal>
+      {packages.items.map((p) => {
+        const on = p.id === first.id;
+        return (
+          <button
+            type="button"
+            role="tab"
+            id={`pkg-tab-${p.id}`}
+            aria-controls={`pkg-panel-${p.id}`}
+            aria-selected={on ? 'true' : 'false'}
+            tabindex={on ? 0 : -1}
+            data-pkg-tab={p.id}
+            data-price={p.price}
+            class="pkg-tab group relative flex flex-col items-start rounded-[22px] border border-ink/10 bg-page p-4 text-left transition-[border-color,box-shadow,transform] duration-300 ease-[var(--ease-soft)] hover:-translate-y-0.5 md:p-5"
+          >
+            {p.featured && <span class="absolute -top-2.5 right-4 rounded-full bg-accent px-2.5 py-0.5 text-[0.7rem] font-semibold tracking-wide text-page">Most chosen</span>}
+            <span class="flex w-full items-center justify-between gap-2">
+              <span class="font-display text-xl md:text-2xl">{p.name}</span>
+              <span class="pkg-dot grid size-5 shrink-0 place-items-center rounded-full border border-ink/25 transition-colors"><span class="size-2 rounded-full bg-on-primary opacity-0 transition-opacity"></span></span>
+            </span>
+            <span class="mt-3 flex items-baseline gap-1">
+              <span class="tabular font-display text-3xl leading-none md:text-4xl">₹{p.price.toLocaleString('en-IN')}</span>
+              <span class="text-xs text-muted md:text-sm">/ sq ft</span>
+            </span>
+            <span class="mt-2 hidden text-sm text-muted sm:block">{p.tagline}</span>
+          </button>
+        );
+      })}
     </div>
+
+    <!-- Selected package -->
+    {packages.items.map((p) => (
+      <div
+        role="tabpanel"
+        id={`pkg-panel-${p.id}`}
+        aria-labelledby={`pkg-tab-${p.id}`}
+        data-pkg-panel={p.id}
+        hidden={p.id !== first.id}
+        class="pkg-panel mt-6 grid gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-8"
+      >
+        <!-- Summary and estimate -->
+        <aside class="self-start rounded-[28px] bg-band p-6 text-on-band md:p-8 lg:sticky lg:top-24">
+          <p class="eyebrow text-sun">{p.name} package</p>
+          <p class="mt-4 flex items-baseline gap-1.5">
+            <span class="tabular font-display text-[clamp(3.2rem,9vw,4.5rem)] leading-none">₹{p.price.toLocaleString('en-IN')}</span>
+            <span class="opacity-80">/ sq ft</span>
+          </p>
+          <p class="mt-1 text-sm opacity-75">Including GST</p>
+          <ul class="mt-6 space-y-2.5">
+            {p.highlights.map((h) => <li class="flex gap-2.5"><Icon name="check" class="mt-0.5 size-5 shrink-0 text-sun" />{h}</li>)}
+          </ul>
+
+          <div class="mt-7 rounded-[20px] bg-on-band/10 p-5">
+            <label for={`pkg-area-${p.id}`} class="flex items-center justify-between text-sm">
+              <span class="opacity-85">Your built-up area</span>
+              <span class="tabular font-medium"><output data-area-out>{AREA.toLocaleString('en-IN')}</output> sq ft</span>
+            </label>
+            <input id={`pkg-area-${p.id}`} type="range" min="600" max="5000" step="50" value={AREA} data-area class="pkg-range mt-3 w-full" />
+            <p class="mt-4 text-sm opacity-85">Estimated cost</p>
+            <p class="tabular font-display text-3xl" data-estimate aria-live="polite">{lakh(p.price * AREA)}</p>
+            <p class="mt-2 text-xs opacity-70">{packages.estimateNote}</p>
+          </div>
+
+          <a href="#enquiry" class="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-sun px-5 py-3.5 font-medium text-[#1b1405] transition-transform duration-200 hover:-translate-y-0.5">
+            Get a quote for {p.name} <Icon name="arrow" class="size-4" />
+          </a>
+        </aside>
+
+        <!-- Expandable spec groups -->
+        <div class="rounded-[28px] bg-page p-2 md:p-3">
+          <div class="flex items-center justify-between px-4 pb-1 pt-3">
+            <h3 class="font-display text-2xl">What’s included</h3>
+            <button type="button" class="text-sm font-medium text-primary underline-offset-4 hover:underline" data-expand-all aria-pressed="false">Open all</button>
+          </div>
+          {specGroups.map((g, gi) => (
+            <details class="spec group border-b border-ink/10 last:border-0" open={gi === 1}>
+              <summary class="flex cursor-pointer items-center gap-4 rounded-2xl px-4 py-4 transition-colors hover:bg-tint">
+                <span class="grid size-10 shrink-0 place-items-center rounded-xl bg-tint text-primary transition-colors group-open:bg-primary group-open:text-on-primary"><Icon name={g.icon} class="size-5" /></span>
+                <span class="flex-1 font-medium">{g.label}</span>
+                <span class="hidden text-sm text-muted sm:inline">{p.specs[g.key].length} items</span>
+                <Icon name="chevron" class="chev size-5 text-muted transition-transform duration-300" />
+              </summary>
+              <ul class="grid gap-2 px-4 pb-5 sm:pl-[4.5rem] sm:grid-cols-2 sm:gap-x-6">
+                {p.specs[g.key].map((it) => <li class="flex gap-2 text-[0.95rem] leading-snug text-ink/85"><Icon name="check" class="mt-0.5 size-4 shrink-0 text-primary" />{it}</li>)}
+              </ul>
+            </details>
+          ))}
+        </div>
+      </div>
+    ))}
   </div>
 </section>

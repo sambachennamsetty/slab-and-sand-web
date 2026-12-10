@@ -241,3 +241,21 @@ details[open] .chev {
 [data-header]:not([data-solid]) a.bg-primary {
   text-shadow: none;
 }
+
+/* Packages: selected option card */
+.pkg-tab[aria-selected="true"] {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 1px var(--primary), 0 18px 40px -22px rgb(var(--shadow) / 0.45);
+}
+.pkg-tab[aria-selected="true"] .pkg-dot {
+  background: var(--primary);
+  border-color: var(--primary);
+}
+.pkg-tab[aria-selected="true"] .pkg-dot > span { opacity: 1; }
+.pkg-tab:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
+.pkg-panel:not([hidden]) { animation: pkg-in 0.45s var(--ease-soft) both; }
+@keyframes pkg-in { from { opacity: 0; transform: translateY(10px); } }
+@media (prefers-reduced-motion: reduce) { .pkg-panel:not([hidden]) { animation: none; } }
+
+/* Area slider on the dark band card */
+.pkg-range { accent-color: var(--sun); height: 1.5rem; cursor: pointer; }

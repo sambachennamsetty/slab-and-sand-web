@@ -18,8 +18,8 @@ import MobileBar from '../components/MobileBar.astro';
     <div id="top"></div>
     <Hero />
     <Trust />
-    <Process />
     <Packages />
+    <Process />
     <Services />
     <Projects />
     <Faq />
@@ -35,10 +35,12 @@ import MobileBar from '../components/MobileBar.astro';
   import { initHeader } from '../scripts/header';
   import { watchReveals, watchCounters } from '../scripts/reveals';
   import { initEnquiry } from '../scripts/enquiry';
+  import { initPackages } from '../scripts/packages';
 
   startScroll();
   initHero();
   initHeader();
+  initPackages();
   watchReveals();
   watchCounters(prefersReducedMotion());
   initEnquiry(import.meta.env.PUBLIC_WEB3FORMS_KEY);

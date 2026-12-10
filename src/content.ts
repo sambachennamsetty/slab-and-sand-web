@@ -20,8 +20,8 @@ export const site = {
 };
 
 export const nav = [
-  { label: 'How it works', href: '#process' },
   { label: 'Packages', href: '#packages' },
+  { label: 'How it works', href: '#process' },
   { label: 'Services', href: '#services' },
   { label: 'FAQ', href: '#faq' },
 ];
@@ -144,55 +144,117 @@ export const process = [
 ];
 
 /**
- * PLACEHOLDER: names, prices and specs must come from the client.
- * Prices below are working figures mentioned in the planning call (₹2,100–2,300/sq ft range).
+ * PLACEHOLDER: package names, prices, brands and specs must come from the client.
+ * Prices are working figures from the planning call (around ₹2,000–2,300 per sq ft).
+ * Each package lists the same spec groups, in the same order, like Brick & Bolt.
  */
-export const packages = {
-  note: 'Prices are per sq ft of built-up area, including GST. Final price depends on your plot and design.', // PLACEHOLDER
+export const specGroups = [
+  { key: 'design', label: 'Design and approvals', icon: 'ruler' },
+  { key: 'structure', label: 'Structure', icon: 'bricks' },
+  { key: 'kitchen', label: 'Kitchen', icon: 'kitchen' },
+  { key: 'bathroom', label: 'Bathroom', icon: 'bath' },
+  { key: 'doors', label: 'Doors and windows', icon: 'door' },
+  { key: 'painting', label: 'Painting', icon: 'paint' },
+  { key: 'flooring', label: 'Flooring', icon: 'tiles' },
+  { key: 'electrical', label: 'Electrical', icon: 'bolt' },
+  { key: 'plumbing', label: 'Plumbing and water', icon: 'droplet' },
+  { key: 'others', label: 'Waterproofing and more', icon: 'shield' },
+] as const;
+
+type SpecKey = (typeof specGroups)[number]['key'];
+type Pkg = {
+  id: string;
+  name: string;
+  price: number;
+  tagline: string;
+  featured: boolean;
+  highlights: string[];
+  specs: Record<SpecKey, string[]>;
+};
+
+export const packages: { note: string; estimateNote: string; items: Pkg[] } = {
+  note: 'Price per sq ft of built-up area, including GST. Final price depends on your plot, design and floors.', // PLACEHOLDER
+  estimateNote: 'Indicative estimate. Your itemised quote comes after a free site visit.',
   items: [
     {
+      id: 'essential',
       name: 'Essential',
-      price: '1,950',
+      price: 1950,
       tagline: 'Strong and simple, for a first home.',
       featured: false,
-      specs: [
-        { group: 'Structure', items: ['TMT steel Fe 550 (brand to be confirmed)', '53-grade cement', 'Red brick walls, 9" and 4"', 'Ceiling height 10 ft'] },
-        { group: 'Flooring and walls', items: ['Vitrified tiles up to ₹50/sq ft', 'Interior emulsion paint'] },
-        { group: 'Kitchen and bath', items: ['Granite kitchen counter', 'CPVC plumbing (brand to be confirmed)'] },
-      ],
+      highlights: ['M20 concrete, Fe 550D steel', 'Vitrified tiles up to ₹50/sq ft', '10 ft ceiling'],
+      specs: {
+        design: ['2D floor plan and structural drawings', 'Front elevation (basic 3D)', 'Help with building plan approval'],
+        structure: ['TMT steel Fe 550D, ISI-marked (brand to be confirmed)', '53-grade cement (brand to be confirmed)', 'M20 concrete mix', 'Red clay bricks: 9" outer, 4" inner walls', 'Ceiling height 10 ft (floor to floor)'],
+        kitchen: ['Granite counter, 20 mm', 'Wall tiles 2 ft above counter, up to ₹40/sq ft', 'Stainless steel single-bowl sink', 'CP fittings up to ₹1,500 per point'],
+        bathroom: ['Wall tiles up to 7 ft, up to ₹40/sq ft', 'Sanitaryware and CP fittings up to ₹25,000 per bathroom', 'ISI-marked CPVC pipes'],
+        doors: ['Main door: sal wood frame with teak-finish flush door', 'Inner doors: flush doors with laminate', 'Windows: aluminium sliding with mosquito mesh'],
+        painting: ['Interior: putty, primer and tractor emulsion', 'Exterior: primer and exterior emulsion'],
+        flooring: ['Vitrified tiles up to ₹50/sq ft', 'Staircase: granite up to ₹80/sq ft'],
+        electrical: ['FR copper wiring (brand to be confirmed)', 'Modular switches (brand to be confirmed)', 'Points as per the approved electrical plan'],
+        plumbing: ['Overhead tank 1,000 L', 'Underground sump 6,000 L', 'CPVC and UPVC pipes, ISI-marked'],
+        others: ['Terrace and bathroom waterproofing', 'Anti-termite treatment', 'Site engineer visits at every stage'],
+      },
     },
     {
+      id: 'comfort',
       name: 'Comfort',
-      price: '2,100',
+      price: 2100,
       tagline: 'The balance most families choose.',
       featured: true,
-      specs: [
-        { group: 'Structure', items: ['TMT steel Fe 550D (brand to be confirmed)', '53-grade cement', 'Red brick walls, 9" and 4"', 'Ceiling height 10 ft'] },
-        { group: 'Flooring and walls', items: ['Vitrified tiles up to ₹80/sq ft', 'Premium emulsion paint'] },
-        { group: 'Kitchen and bath', items: ['Granite counter with steel sink', 'Branded CP fittings (to be confirmed)'] },
-      ],
+      highlights: ['M20 concrete, Fe 550D steel', 'Vitrified tiles up to ₹80/sq ft', 'Astral or equivalent pipes'],
+      specs: {
+        design: ['2D floor plan and structural drawings', '3D front elevation', 'Electrical and plumbing drawings', 'Help with building plan approval'],
+        structure: ['TMT steel Fe 550D, ISI-marked (brand to be confirmed)', '53-grade cement (brand to be confirmed)', 'M20 concrete mix', 'Red clay bricks: 9" outer, 4" inner walls', 'Ceiling height 10 ft (floor to floor)'],
+        kitchen: ['Granite counter, 20 mm', 'Wall tiles 2 ft above counter, up to ₹60/sq ft', 'Stainless steel sink with drain board', 'CP fittings up to ₹2,500 per point'],
+        bathroom: ['Wall tiles up to 7 ft, up to ₹60/sq ft', 'Sanitaryware and CP fittings up to ₹40,000 per bathroom', 'Astral or equivalent CPVC pipes'],
+        doors: ['Main door: teak frame with teak-finish door', 'Inner doors: flush doors with laminate', 'Windows: aluminium sliding with mosquito mesh'],
+        painting: ['Interior: putty, primer and premium emulsion', 'Exterior: weatherproof emulsion'],
+        flooring: ['Vitrified tiles up to ₹80/sq ft', 'Staircase: granite up to ₹100/sq ft'],
+        electrical: ['FR copper wiring (brand to be confirmed)', 'Modular switches (brand to be confirmed)', 'Points as per the approved electrical plan', 'Inverter wiring provision'],
+        plumbing: ['Overhead tank 1,500 L', 'Underground sump 8,000 L', 'Astral or equivalent CPVC and UPVC pipes'],
+        others: ['Terrace, bathroom and sunshade waterproofing', 'Anti-termite treatment', 'Site engineer visits at every stage'],
+      },
     },
     {
+      id: 'signature',
       name: 'Signature',
-      price: '2,200',
+      price: 2200,
       tagline: 'Better finishes, more design freedom.',
       featured: false,
-      specs: [
-        { group: 'Structure', items: ['TMT steel Fe 550D (brand to be confirmed)', '53-grade cement', 'Red brick walls, 9" and 4"', 'Ceiling height 10.5 ft'] },
-        { group: 'Flooring and walls', items: ['Large-format tiles up to ₹120/sq ft', 'Premium emulsion with feature wall'] },
-        { group: 'Kitchen and bath', items: ['Quartz counter', 'Premium CP fittings (to be confirmed)'] },
-      ],
+      highlights: ['M25 concrete, Fe 550D steel', 'Large tiles up to ₹120/sq ft', 'UPVC windows, 10.5 ft ceiling'],
+      specs: {
+        design: ['2D floor plan and structural drawings', '3D front elevation with two options', 'Electrical and plumbing drawings', '3D views of living room and kitchen', 'Help with building plan approval'],
+        structure: ['TMT steel Fe 550D, ISI-marked (brand to be confirmed)', '53-grade cement (brand to be confirmed)', 'M25 concrete mix', 'Red clay bricks: 9" outer, 4" inner walls', 'Ceiling height 10.5 ft (floor to floor)'],
+        kitchen: ['Quartz counter', 'Wall tiles 2 ft above counter, up to ₹90/sq ft', 'Premium stainless steel sink', 'CP fittings up to ₹3,500 per point'],
+        bathroom: ['Wall tiles to ceiling height, up to ₹90/sq ft', 'Sanitaryware and CP fittings up to ₹60,000 per bathroom', 'Astral or equivalent CPVC pipes'],
+        doors: ['Main door: teak frame and teak door', 'Inner doors: membrane or laminate doors', 'Windows: UPVC sliding with mosquito mesh'],
+        painting: ['Interior: putty, primer and luxury emulsion', 'Exterior: premium weatherproof emulsion with texture on the front'],
+        flooring: ['Large-format vitrified tiles up to ₹120/sq ft', 'Staircase: granite up to ₹130/sq ft'],
+        electrical: ['FR copper wiring (brand to be confirmed)', 'Premium modular switches (brand to be confirmed)', 'Points as per the approved electrical plan', 'Inverter wiring and EV charging point provision'],
+        plumbing: ['Overhead tank 2,000 L', 'Underground sump 10,000 L', 'Astral or equivalent CPVC and UPVC pipes', 'Rainwater harvesting pit'],
+        others: ['Terrace, bathroom and sunshade waterproofing', 'Anti-termite treatment', 'Dedicated site engineer'],
+      },
     },
     {
+      id: 'elite',
       name: 'Elite',
-      price: '2,300',
+      price: 2300,
       tagline: 'Premium materials throughout.',
       featured: false,
-      specs: [
-        { group: 'Structure', items: ['TMT steel Fe 550D (brand to be confirmed)', '53-grade cement', 'Red brick walls, 9" and 4"', 'Ceiling height 11 ft'] },
-        { group: 'Flooring and walls', items: ['Marble or wooden flooring options', 'Designer paint finishes'] },
-        { group: 'Kitchen and bath', items: ['Quartz counter with modular base', 'Luxury CP fittings (to be confirmed)'] },
-      ],
+      highlights: ['M25 concrete, Fe 550D steel', 'Marble or wooden flooring options', 'Full 3D interiors, 11 ft ceiling'],
+      specs: {
+        design: ['2D floor plan and structural drawings', '3D front elevation with three options', 'Electrical and plumbing drawings', 'Full 3D interior views and Vastu review', 'Help with building plan approval'],
+        structure: ['TMT steel Fe 550D, ISI-marked (brand to be confirmed)', '53-grade cement (brand to be confirmed)', 'M25 concrete mix', 'Red clay bricks: 9" outer, 4" inner walls', 'Ceiling height 11 ft (floor to floor)'],
+        kitchen: ['Quartz counter with modular base units', 'Full-height dado tiles up to ₹120/sq ft', 'Double-bowl premium sink', 'CP fittings up to ₹5,000 per point'],
+        bathroom: ['Wall tiles to ceiling height, up to ₹120/sq ft', 'Sanitaryware and CP fittings up to ₹90,000 per bathroom', 'Glass shower partition in the master bathroom', 'Astral or equivalent CPVC pipes'],
+        doors: ['Main door: designer teak door with teak frame', 'Inner doors: veneer doors with hardwood frames', 'Windows: premium UPVC with mosquito mesh'],
+        painting: ['Interior: putty, primer and luxury emulsion with feature walls', 'Exterior: premium weatherproof emulsion with texture'],
+        flooring: ['Italian marble or wooden flooring options, up to ₹180/sq ft', 'Staircase: granite or marble up to ₹180/sq ft'],
+        electrical: ['FR copper wiring (brand to be confirmed)', 'Designer modular switches (brand to be confirmed)', 'Home-automation-ready wiring', 'Inverter, EV charging and solar provision'],
+        plumbing: ['Overhead tank 2,000 L', 'Underground sump 12,000 L', 'Astral or equivalent CPVC and UPVC pipes', 'Rainwater harvesting pit'],
+        others: ['Terrace, bathroom and sunshade waterproofing', 'Anti-termite treatment', 'Dedicated site engineer'],
+      },
     },
   ],
 };
