@@ -20,12 +20,9 @@
   --danger: #b3261e;
   --shadow: 22 33 27;
 }
-/* Night palette. Also used by the hero and the header over it, so the photo always sits on a dark shade. */
-[data-theme="dark"],
-.hero-scope,
-[data-header]:not([data-solid]) {
+/* Night palette */
+[data-theme="dark"] {
   color-scheme: dark;
-  color: var(--ink);
   --page: #111915;
   --tint: #1a2520;
   --ink: #e7eee9;
@@ -186,9 +183,9 @@ details[open] .chev {
 .hero-wash {
   background: linear-gradient(
     180deg,
-    color-mix(in srgb, var(--page) 62%, transparent) 0%,
-    color-mix(in srgb, var(--page) 34%, transparent) 30%,
-    transparent 52%,
+    color-mix(in srgb, var(--page) 82%, transparent) 0%,
+    color-mix(in srgb, var(--page) 50%, transparent) 30%,
+    transparent 54%,
     transparent 84%,
     var(--page) 100%
   );
@@ -203,12 +200,12 @@ details[open] .chev {
   }
   .hero-wash {
     background:
-      linear-gradient(180deg, color-mix(in srgb, var(--page) 35%, transparent) 0%, transparent 18%),
+      linear-gradient(180deg, color-mix(in srgb, var(--page) 45%, transparent) 0%, transparent 18%),
       linear-gradient(
         100deg,
-        color-mix(in srgb, var(--page) 66%, transparent) 0%,
-        color-mix(in srgb, var(--page) 38%, transparent) 32%,
-        transparent 55%
+        color-mix(in srgb, var(--page) 86%, transparent) 0%,
+        color-mix(in srgb, var(--page) 58%, transparent) 32%,
+        transparent 56%
       );
   }
 }
@@ -218,21 +215,21 @@ details[open] .chev {
 [data-theme="dark"] .theme-icon-sun { display: block; }
 [data-theme="dark"] .theme-icon-moon { display: none; }
 
-/* Night: the header sits over a bright sky, so give it a dark glass until it turns solid. */
+/* While over the hero photo, the header is a glass bar in the page colour; it turns solid after the hero. */
 [data-header]:not([data-solid]) {
-  background: color-mix(in srgb, var(--page) 38%, transparent);
+  background: color-mix(in srgb, var(--page) 55%, transparent);
   backdrop-filter: blur(12px) saturate(1.2);
 }
 
-/* A soft shadow lifts the hero text and the header off the lighter shade. */
-.hero-scope [data-intro],
-.hero-scope [data-finale],
+/* A soft glow in the page colour lifts the hero text and header off the photo (light in day, dark at night). */
+#build [data-intro],
+#build [data-finale],
 [data-header]:not([data-solid]) a,
 [data-header]:not([data-solid]) button {
-  text-shadow: 0 1px 2px rgb(0 0 0 / 0.35), 0 2px 18px rgb(0 0 0 / 0.35);
+  text-shadow: 0 0 2px color-mix(in srgb, var(--page) 60%, transparent), 0 0 20px color-mix(in srgb, var(--page) 75%, transparent);
 }
-.hero-scope [data-intro] a,
-.hero-scope [data-finale] a,
+#build [data-intro] a,
+#build [data-finale] a,
 [data-header]:not([data-solid]) a.bg-primary {
   text-shadow: none;
 }
