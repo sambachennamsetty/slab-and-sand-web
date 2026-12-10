@@ -173,30 +173,16 @@ details[open] .chev {
   left: 0;
   right: 0;
   top: 64px;
-  height: min(100vw, 50svh);
+  height: min(100vw, 44svh);
 }
-/* Phones: the stage card and the closing line sit just under the photo. */
-.hero-below {
-  top: calc(80px + min(100vw, 50svh));
-}
-/* Dark shade that blends the photo into the hero and keeps the text readable. */
+/* Phones: the photo stays clean (text sits below it); only its bottom edge fades into the page. */
 .hero-wash {
-  background: linear-gradient(
-    180deg,
-    color-mix(in srgb, var(--page) 82%, transparent) 0%,
-    color-mix(in srgb, var(--page) 50%, transparent) 30%,
-    transparent 54%,
-    transparent 84%,
-    var(--page) 100%
-  );
+  background: linear-gradient(180deg, transparent 0%, transparent 82%, var(--page) 100%);
 }
 @media (min-width: 768px) {
   .hero-photo {
     inset: 0;
     height: auto;
-  }
-  .hero-below {
-    top: auto;
   }
   .hero-wash {
     background:
