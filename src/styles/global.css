@@ -166,14 +166,26 @@ details[open] .chev {
   }
 }
 
-/* Light wash behind the hero headline on larger screens; follows day/night. */
+/* Wash behind the hero text so it reads over the photo; follows day/night.
+   Phones: from the top (text sits over the sky). Tablet and up: from the left. */
 .hero-wash {
   background: linear-gradient(
-    100deg,
-    color-mix(in srgb, var(--page) 88%, transparent) 0%,
-    color-mix(in srgb, var(--page) 58%, transparent) 30%,
-    transparent 52%
+    180deg,
+    color-mix(in srgb, var(--page) 94%, transparent) 0%,
+    color-mix(in srgb, var(--page) 80%, transparent) 30%,
+    color-mix(in srgb, var(--page) 35%, transparent) 50%,
+    transparent 62%
   );
+}
+@media (min-width: 768px) {
+  .hero-wash {
+    background: linear-gradient(
+      100deg,
+      color-mix(in srgb, var(--page) 94%, transparent) 0%,
+      color-mix(in srgb, var(--page) 72%, transparent) 32%,
+      transparent 56%
+    );
+  }
 }
 
 /* Day/night toggle shows the mode you'd switch to. */

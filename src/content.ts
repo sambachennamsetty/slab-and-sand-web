@@ -40,7 +40,7 @@ export const hero = {
   finaleSub: 'No chasing calls. No surprises in the bill.',
 };
 
-/** One entry per image in /public/images/build (stage-N-1920.webp and stage-N-960.webp). */
+/** One entry per image in /public/images/build (stage-N-1920.webp and stage-N-m.webp, a portrait cut for phones). */
 export const stages = [
   {
     no: '01',
