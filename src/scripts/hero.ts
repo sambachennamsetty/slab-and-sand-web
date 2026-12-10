@@ -30,6 +30,19 @@ export function initHero() {
   const last = frames.length - 1;
   let current = 0;
 
+  // Stage photos 2-7 wait until the page has loaded (or the visitor starts scrolling),
+  // so they don't slow down the first photo.
+  const loadFrames = () => {
+    removeEventListener('scroll', loadFrames);
+    stage.querySelectorAll<HTMLSourceElement>('source[data-srcset]').forEach((s) => { s.srcset = s.dataset.srcset!; s.removeAttribute('data-srcset'); });
+    stage.querySelectorAll<HTMLImageElement>('img[data-src]').forEach((img) => { img.src = img.dataset.src!; img.removeAttribute('data-src'); });
+  };
+  if (document.readyState === 'complete') loadFrames();
+  else {
+    addEventListener('load', loadFrames, { once: true });
+    addEventListener('scroll', loadFrames, { once: true, passive: true });
+  }
+
   drive(stage, (p) => {
     const s = range(p, ...BEATS.build) * last;
     const i = Math.min(last, Math.floor(s));

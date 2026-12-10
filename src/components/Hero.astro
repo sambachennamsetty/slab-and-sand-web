@@ -12,16 +12,19 @@ const first = stages[0];
       <div data-camera class="absolute inset-0 origin-[62%_60%] will-change-transform" style="transform: scale(1.02)">
         {stages.map((s, k) => (
           <picture>
-            <source media="(max-width: 767px)" srcset={`${B}images/build/stage-${k + 1}-m.webp`} type="image/webp" />
+            {k === 0
+              ? <source media="(max-width: 767px)" srcset={`${B}images/build/stage-${k + 1}-m.webp`} type="image/webp" />
+              : <source media="(max-width: 767px)" data-srcset={`${B}images/build/stage-${k + 1}-m.webp`} type="image/webp" />}
             <img
               data-frame
-              src={`${B}images/build/stage-${k + 1}-1920.webp`}
+              src={k === 0 ? `${B}images/build/stage-${k + 1}-1920.webp` : undefined}
+              data-src={k === 0 ? undefined : `${B}images/build/stage-${k + 1}-1920.webp`}
               alt=""
               aria-hidden="true"
               width="1920" height="1080"
               class="absolute inset-0 size-full object-cover object-center lg:object-[60%_50%]"
               style={`opacity: ${k === 0 ? 1 : 0}`}
-              loading={k < 2 ? 'eager' : 'lazy'}
+              fetchpriority="low"
               decoding="async"
             />
           </picture>
