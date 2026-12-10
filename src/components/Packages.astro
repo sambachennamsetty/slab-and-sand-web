@@ -106,7 +106,7 @@ const lakh = (n: number) => `₹${(n / 1e5).toFixed(1)} lakh`;
                 <span class="flex-1 text-[0.95rem] font-medium">{g.label}</span>
                 <Icon name="chevron" class="chev size-4 text-muted transition-transform duration-300" />
               </summary>
-              <ul class="flex flex-wrap gap-1.5 px-3 pb-3 pl-[2.6rem]">
+              <ul class="mt-2 flex flex-wrap gap-1.5 px-3 pb-3.5 pl-[2.6rem]">
                 {p.specs[g.key].map((it) => <li class="rounded-full bg-tint px-2.5 py-1 text-[0.82rem] leading-tight text-ink/85">{it}</li>)}
               </ul>
             </details>

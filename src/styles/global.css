@@ -179,9 +179,9 @@ details[open] .chev {
 :root {
   --hero-photo-h: min(110vw, calc(100svh - 364px));
 }
-/* Phones: the intro and closing text sit on a page-coloured panel that covers the lower photo,
+/* Phones and iPads in portrait: the intro and closing text sit on a page-coloured panel that covers the lower photo,
    so the opening shows a clean square of the house; when the text fades, the taller photo shows. */
-@media (max-width: 767px) {
+@media (max-width: 1023px) {
   .hero-cover {
     background: var(--page);
     padding-top: 0.75rem;
@@ -201,7 +201,7 @@ details[open] .chev {
 .hero-wash {
   background: linear-gradient(180deg, transparent 0%, transparent 82%, var(--page) 100%);
 }
-@media (min-width: 768px) {
+@media (min-width: 1024px) {
   .hero-photo {
     inset: 0;
     height: auto;

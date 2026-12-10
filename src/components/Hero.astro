@@ -18,7 +18,7 @@ const first = stages[0];
               alt=""
               aria-hidden="true"
               width="1920" height="1080"
-              class="absolute inset-0 size-full object-cover object-center md:object-[60%_50%]"
+              class="absolute inset-0 size-full object-cover object-center lg:object-[60%_50%]"
               style={`opacity: ${k === 0 ? 1 : 0}`}
               loading={k < 2 ? 'eager' : 'lazy'}
               decoding="async"
@@ -33,7 +33,7 @@ const first = stages[0];
             src={`/images/build/stage-${stages.length}-1920.webp`}
             alt={stages[stages.length - 1].alt}
             width="1920" height="1080"
-            class="absolute inset-0 size-full object-cover object-center md:object-[60%_50%]"
+            class="absolute inset-0 size-full object-cover object-center lg:object-[60%_50%]"
             loading="eager"
             fetchpriority="high"
             decoding="async"
@@ -45,14 +45,14 @@ const first = stages[0];
     </div>
 
     <!-- Intro -->
-    <div data-intro class="absolute max-md:inset-x-0 max-md:bottom-0 max-md:px-5 hero-cover max-md:top-[calc(76px+min(100vw,44svh))] md:inset-x-auto md:bottom-auto md:left-8 md:top-[22svh] md:max-w-[36rem] lg:left-[max(2rem,calc((100vw-80rem)/2+2rem))]">
-      <p class="eyebrow mb-3 text-accent md:mb-5">{hero.eyebrow}</p>
-      <h1 class="font-display text-[clamp(2.3rem,10.5vw,3rem)] leading-[1.02] md:text-[clamp(3rem,5.2vw,4.6rem)] md:leading-[0.98]">
+    <div data-intro class="absolute max-lg:inset-x-0 max-lg:bottom-0 max-lg:px-5 md:max-lg:px-10 hero-cover max-lg:top-[calc(76px+min(100vw,44svh))] lg:inset-x-auto lg:bottom-auto lg:top-[22svh] lg:max-w-[36rem] lg:left-[max(2rem,calc((100vw-80rem)/2+2rem))]">
+      <p class="eyebrow mb-3 text-accent lg:mb-5">{hero.eyebrow}</p>
+      <h1 class="font-display text-[clamp(2.3rem,10.5vw,3rem)] leading-[1.02] max-lg:[@media(max-height:620px)]:text-[1.9rem] md:text-[3.6rem] lg:text-[clamp(3rem,5.2vw,4.6rem)] lg:leading-[0.98]">
         <span class="text-primary">{hero.titleSoft}</span> {hero.titleStrong}<br />
         <span class="text-primary">{hero.titleSoft2}</span> {hero.titleStrong2}
       </h1>
-      <p class="mt-3 max-w-[30rem] text-[1rem] font-medium max-md:[@media(max-height:760px)]:hidden leading-relaxed text-ink/85 md:mt-6 md:text-lg">{hero.sub}</p>
-      <div class="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3 max-md:[@media(max-height:700px)]:hidden md:mt-8">
+      <p class="mt-3 max-w-[30rem] text-[1rem] font-medium max-lg:[@media(max-height:760px)]:hidden leading-relaxed text-ink/85 lg:mt-6 lg:text-lg">{hero.sub}</p>
+      <div class="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3 max-lg:[@media(max-height:800px)]:hidden lg:mt-8">
         <a href="#enquiry" class="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3.5 font-medium text-on-primary transition-colors duration-200 hover:bg-primary-hover">
           {hero.cta} <Icon name="arrow" class="size-[18px]" />
         </a>
@@ -64,12 +64,12 @@ const first = stages[0];
     </div>
 
     <!-- Stage card -->
-    <div data-card class="absolute inset-x-5 top-[calc(80px+var(--hero-photo-h))] md:top-auto md:inset-x-auto md:bottom-8 md:left-8 md:w-[26rem] lg:left-[max(2rem,calc((100vw-80rem)/2+2rem))]" style="opacity: 0">
-      <div class="rounded-[24px] bg-page/95 p-5 shadow-[0_1px_0_rgb(255_255_255/0.6)_inset,0_18px_50px_-20px_rgb(var(--shadow)/0.35)] md:rounded-[28px] md:p-7">
-        <div data-card-body class="flex items-start gap-4 md:gap-5">
-          <span data-no class="tabular font-display text-[3.2rem] font-medium leading-[0.85] text-accent md:text-[4.5rem]">{first.no}</span>
+    <div data-card class="absolute inset-x-5 md:mx-auto md:max-w-xl top-[calc(80px+var(--hero-photo-h))] lg:top-auto lg:inset-x-auto lg:bottom-8 lg:w-[26rem] lg:left-[max(2rem,calc((100vw-80rem)/2+2rem))]" style="opacity: 0">
+      <div class="rounded-[24px] bg-page/95 p-5 shadow-[0_1px_0_rgb(255_255_255/0.6)_inset,0_18px_50px_-20px_rgb(var(--shadow)/0.35)] lg:rounded-[28px] lg:p-7">
+        <div data-card-body class="flex items-start gap-4 lg:gap-5">
+          <span data-no class="tabular font-display text-[3.2rem] font-medium leading-[0.85] text-accent lg:text-[4.5rem]">{first.no}</span>
           <div class="min-w-0 pt-1">
-            <p data-title class="font-display text-xl leading-tight md:text-2xl">{first.title}</p>
+            <p data-title class="font-display text-xl leading-tight lg:text-2xl">{first.title}</p>
             <p data-line class="mt-1.5 text-[0.95rem] leading-snug text-muted">{first.line}</p>
           </div>
         </div>
@@ -83,12 +83,12 @@ const first = stages[0];
     </div>
 
     <!-- Finale -->
-    <div data-finale class="absolute max-md:inset-x-0 max-md:bottom-0 max-md:px-5 hero-cover max-md:top-[calc(76px+min(100vw,44svh))] md:inset-x-auto md:left-8 md:top-[26svh] md:max-w-[34rem] lg:left-[max(2rem,calc((100vw-80rem)/2+2rem))]" style="opacity: 0; visibility: hidden">
-      <p class="font-display text-[clamp(2.2rem,9vw,2.8rem)] leading-[1] md:text-[clamp(3.2rem,5.6vw,5rem)] md:leading-[0.95]">
+    <div data-finale class="absolute max-lg:inset-x-0 max-lg:bottom-0 max-lg:px-5 md:max-lg:px-10 hero-cover max-lg:top-[calc(76px+min(100vw,44svh))] lg:inset-x-auto lg:top-[26svh] lg:max-w-[34rem] lg:left-[max(2rem,calc((100vw-80rem)/2+2rem))]" style="opacity: 0; visibility: hidden">
+      <p class="font-display text-[clamp(2.2rem,9vw,2.8rem)] leading-[1] md:text-[3.4rem] lg:text-[clamp(3.2rem,5.6vw,5rem)] lg:leading-[0.95]">
         {hero.finaleTitle} <span class="text-primary">{hero.finaleTitleSoft}</span>
       </p>
-      <p class="mt-3 font-medium text-ink/85 md:mt-5 md:text-lg">{hero.finaleSub}</p>
-      <a href="#enquiry" class="mt-5 inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3.5 font-medium text-on-primary transition-colors duration-200 hover:bg-primary-hover md:mt-8">
+      <p class="mt-3 font-medium text-ink/85 lg:mt-5 lg:text-lg">{hero.finaleSub}</p>
+      <a href="#enquiry" class="mt-5 inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3.5 font-medium text-on-primary transition-colors duration-200 hover:bg-primary-hover lg:mt-8">
         {hero.cta} <Icon name="arrow" class="size-[18px]" />
       </a>
     </div>
