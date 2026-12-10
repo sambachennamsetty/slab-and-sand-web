@@ -4,7 +4,7 @@ import Icon from './Icon.astro';
 const data = JSON.stringify(stages.map(({ no, title, line }) => ({ no, title, line })));
 const first = stages[0];
 ---
-<section id="build" class="stage bg-page" style="height: 600svh" data-stages={data} aria-label="Watch a home being built, stage by stage">
+<section id="build" class="stage bg-page" style="height: 430svh" data-stages={data} aria-label="Watch a home being built, stage by stage">
   <div class="stage__pin">
     <!-- Photo: a square under the headline on phones, full-bleed from tablet up -->
     <div class="hero-photo absolute overflow-hidden bg-page">
