@@ -92,22 +92,21 @@ const lakh = (n: number) => `₹${(n / 1e5).toFixed(1)} lakh`;
           </a>
         </aside>
 
-        <!-- Expandable spec groups -->
-        <div class="rounded-[28px] bg-page p-2 md:p-3">
-          <div class="flex items-center justify-between px-4 pb-1 pt-3">
-            <h3 class="font-display text-2xl">What’s included</h3>
+        <!-- Expandable spec groups: one short line per group, specs as small chips -->
+        <div class="self-start rounded-[24px] bg-page p-2">
+          <div class="flex items-center justify-between px-3 pb-2 pt-2.5">
+            <h3 class="font-display text-xl">What’s included</h3>
             <button type="button" class="text-sm font-medium text-primary underline-offset-4 hover:underline" data-expand-all aria-pressed="false">Open all</button>
           </div>
           {specGroups.map((g, gi) => (
-            <details class="spec group border-b border-ink/10 last:border-0" open={gi === 1}>
-              <summary class="flex cursor-pointer items-center gap-4 rounded-2xl px-4 py-4 transition-colors hover:bg-tint">
-                <span class="grid size-10 shrink-0 place-items-center rounded-xl bg-tint text-primary transition-colors group-open:bg-primary group-open:text-on-primary"><Icon name={g.icon} class="size-5" /></span>
-                <span class="flex-1 font-medium">{g.label}</span>
-                <span class="hidden text-sm text-muted sm:inline">{p.specs[g.key].length} items</span>
-                <Icon name="chevron" class="chev size-5 text-muted transition-transform duration-300" />
+            <details class="spec group border-t border-ink/[0.07]" open={gi === 1}>
+              <summary class="flex cursor-pointer items-center gap-3 rounded-xl px-3 py-2.5 transition-colors hover:bg-tint">
+                <Icon name={g.icon} class="size-[18px] shrink-0 text-primary" />
+                <span class="flex-1 text-[0.95rem] font-medium">{g.label}</span>
+                <Icon name="chevron" class="chev size-4 text-muted transition-transform duration-300" />
               </summary>
-              <ul class="grid gap-2 px-4 pb-5 sm:pl-[4.5rem] sm:grid-cols-2 sm:gap-x-6">
-                {p.specs[g.key].map((it) => <li class="flex gap-2 text-[0.95rem] leading-snug text-ink/85"><Icon name="check" class="mt-0.5 size-4 shrink-0 text-primary" />{it}</li>)}
+              <ul class="flex flex-wrap gap-1.5 px-3 pb-3 pl-[2.6rem]">
+                {p.specs[g.key].map((it) => <li class="rounded-full bg-tint px-2.5 py-1 text-[0.82rem] leading-tight text-ink/85">{it}</li>)}
               </ul>
             </details>
           ))}
