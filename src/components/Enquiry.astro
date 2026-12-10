@@ -1,5 +1,5 @@
 ---
-import { enquiry, site } from '../content';
+import { enquiry, site, packages } from '../content';
 import Icon from './Icon.astro';
 const wa = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(site.whatsappText)}`;
 const field = 'mt-2 w-full rounded-2xl border border-ink/15 bg-page px-4 py-3.5 text-base text-ink placeholder:text-muted/60 transition-colors duration-200 hover:border-ink/30 focus:border-primary focus:outline-none';
@@ -38,7 +38,13 @@ const field = 'mt-2 w-full rounded-2xl border border-ink/15 bg-page px-4 py-3.5 
             {enquiry.services.map((s) => <option>{s}</option>)}
           </select>
         </label>
-        <label class="block text-sm font-medium sm:col-span-2">Plot size <span class="font-normal text-muted">(optional)</span>
+        <label class="block text-sm font-medium">Package <span class="font-normal text-muted">(optional)</span>
+          <select name="package" class={field} data-package-field>
+            <option value="Not sure yet" selected>Not sure yet</option>
+            {packages.items.map((p) => <option value={p.name}>{p.name} (₹{p.price.toLocaleString('en-IN')}/sq ft)</option>)}
+          </select>
+        </label>
+        <label class="block text-sm font-medium">Plot size <span class="font-normal text-muted">(optional)</span>
           <input name="plot_size" class={field} placeholder="150 sq yards" />
         </label>
         <label class="block text-sm font-medium sm:col-span-2">Anything else? <span class="font-normal text-muted">(optional)</span>

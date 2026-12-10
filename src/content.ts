@@ -289,6 +289,14 @@ export const faqs = [
     a: 'It depends on your plot, design and package. Most homes we discuss fall between ₹50 lakh and ₹1 crore. After a free site visit we give you an itemised estimate, with every material and brand written down.',
   },
   {
+    q: 'What is the difference between the packages?',
+    a: 'The structure is equally strong in every package: the same steel grade, cement grade and wall thickness. Higher packages add better finishes (tiles, fittings, doors, paint), more design work and extras like EV charging. Open “What’s included” under each package to compare.',
+  },
+  {
+    q: 'Can I upgrade just one item, like tiles or doors?',
+    a: 'Yes. Pick the package closest to what you want, and we price the upgrade separately in your itemised quote. You only pay for what you change.',
+  },
+  {
     q: 'How do payments work?',
     a: 'You pay stage by stage, as agreed in writing before work starts. Each stage is checked on site and shared with you in photos before its payment is released.',
   },

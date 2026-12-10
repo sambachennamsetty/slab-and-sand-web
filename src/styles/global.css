@@ -211,9 +211,9 @@ details[open] .chev {
       linear-gradient(180deg, color-mix(in srgb, var(--page) 45%, transparent) 0%, transparent 18%),
       linear-gradient(
         100deg,
-        color-mix(in srgb, var(--page) 86%, transparent) 0%,
-        color-mix(in srgb, var(--page) 58%, transparent) 32%,
-        transparent 56%
+        color-mix(in srgb, var(--page) 90%, transparent) 0%,
+        color-mix(in srgb, var(--page) 72%, transparent) 34%,
+        transparent 62%
       );
   }
 }
@@ -243,16 +243,17 @@ details[open] .chev {
 }
 
 /* Packages: selected option card */
+/* Selected card is outlined in turmeric so it never blends into the green price card below */
 .pkg-tab[aria-selected="true"] {
-  border-color: var(--primary);
-  box-shadow: 0 0 0 1px var(--primary), 0 18px 40px -22px rgb(var(--shadow) / 0.45);
+  border-color: var(--sun);
+  box-shadow: 0 0 0 1px var(--sun);
 }
 .pkg-tab[aria-selected="true"] .pkg-dot {
-  background: var(--primary);
-  border-color: var(--primary);
+  background: var(--sun);
+  border-color: var(--sun);
 }
 .pkg-tab[aria-selected="true"] .pkg-dot > span { opacity: 1; }
-.pkg-tab:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
+.pkg-tab:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 .pkg-panel:not([hidden]) { animation: pkg-in 0.45s var(--ease-soft) both; }
 @keyframes pkg-in { from { opacity: 0; transform: translateY(10px); } }
 @media (prefers-reduced-motion: reduce) { .pkg-panel:not([hidden]) { animation: none; } }

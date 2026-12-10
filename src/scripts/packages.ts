@@ -49,6 +49,14 @@ export function initPackages() {
     paint();
   });
 
+  // "Get a quote for Comfort" fills the Package field in the enquiry form
+  root.querySelectorAll<HTMLAnchorElement>('a[data-package]').forEach((a) => {
+    a.addEventListener('click', () => {
+      const field = document.querySelector<HTMLSelectElement>('[data-package-field]');
+      if (field) field.value = a.dataset.package!;
+    });
+  });
+
   root.querySelectorAll<HTMLButtonElement>('[data-expand-all]').forEach((btn) => {
     btn.addEventListener('click', () => {
       const open = btn.getAttribute('aria-pressed') !== 'true';
