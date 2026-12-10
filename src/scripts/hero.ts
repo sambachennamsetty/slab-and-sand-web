@@ -2,18 +2,20 @@ import { drive } from './scroll-engine';
 import { range, smoothstep, easeOutCubic } from './scroll-math';
 
 // Beats, as windows of the hero's scroll progress (0 = pin starts, 1 = pin ends):
-// 0.00–0.07  intro headline and button fade away
-// 0.06–0.90  the house builds: 7 stages, each holds, then crossfades into the next
+// 0.00–0.08  intro headline and button fade away
+// 0.02–0.11  the finished home (opening shot) fades to the marked plot
+// 0.11–0.90  the house builds: 7 stages, each holds, then crossfades into the next
 // 0.00–1.00  slow camera push-in on the photo
 // 0.88–0.95  the stage card steps aside
 // 0.90–0.97  the closing line and button arrive
-const BEATS = { intro: [0, 0.07], build: [0.06, 0.9], cardOut: [0.88, 0.95], finale: [0.9, 0.97] } as const;
+const BEATS = { intro: [0, 0.08], opening: [0.02, 0.11], build: [0.11, 0.9], cardOut: [0.88, 0.95], finale: [0.9, 0.97] } as const;
 const HOLD = 0.72; // share of each stage spent holding still before the crossfade starts
 
 export function initHero() {
   const stage = document.querySelector<HTMLElement>('#build');
   if (!stage) return;
   const frames = [...stage.querySelectorAll<HTMLElement>('[data-frame]')];
+  const opening = stage.querySelector<HTMLElement>('[data-opening]');
   const camera = stage.querySelector<HTMLElement>('[data-camera]')!;
   const intros = [...stage.querySelectorAll<HTMLElement>('[data-intro]')];
   const card = stage.querySelector<HTMLElement>('[data-card]')!;
@@ -37,6 +39,7 @@ export function initHero() {
     frames.forEach((f, k) => {
       f.style.opacity = k === i ? '1' : k === i + 1 ? String(blend) : '0';
     });
+    if (opening) opening.style.opacity = String(1 - smoothstep(range(p, ...BEATS.opening)));
     camera.style.transform = `scale(${1.02 + p * 0.08})`;
 
     const introOut = easeOutCubic(range(p, ...BEATS.intro));
@@ -46,7 +49,7 @@ export function initHero() {
       intro.style.visibility = introOut >= 1 ? 'hidden' : 'visible';
     }
 
-    const cardIn = easeOutCubic(range(p, 0.03, 0.08));
+    const cardIn = easeOutCubic(range(p, 0.08, 0.13));
     const cardOut = range(p, ...BEATS.cardOut);
     card.style.opacity = String(cardIn * (1 - cardOut));
     card.style.transform = `translate3d(0, ${(1 - cardIn) * 3 + cardOut * 2}vh, 0)`;
