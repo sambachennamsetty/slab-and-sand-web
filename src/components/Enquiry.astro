@@ -10,10 +10,10 @@ const field = 'mt-2 w-full rounded-2xl border border-ink/15 bg-page px-4 py-3.5 
       <p class="eyebrow text-accent">Free site visit</p>
       <h2 class="mt-4 font-display text-[clamp(2.2rem,5.5vw,4rem)] leading-[1]">{enquiry.title}</h2>
       <p class="mt-5 max-w-md text-lg leading-relaxed text-muted">{enquiry.sub}</p>
-      <div class="mt-8 flex flex-col gap-3 text-[0.98rem]">
-        <a href={site.phoneHref} class="inline-flex items-center gap-3 hover:text-accent"><Icon name="phone" class="size-5 text-accent" />{site.phone}</a>
-        <a href={wa} target="_blank" rel="noopener" class="inline-flex items-center gap-3 hover:text-accent"><Icon name="whatsapp" class="size-5 text-whatsapp" />Message us on WhatsApp</a>
-        <a href={`mailto:${site.email}`} class="inline-flex items-center gap-3 hover:text-accent"><Icon name="mail" class="size-5 text-accent" />{site.email}</a>
+      <div class="mt-6 flex flex-col text-[0.98rem]">
+        <a href={site.phoneHref} class="inline-flex min-h-11 items-center gap-3 hover:text-accent"><Icon name="phone" class="size-5 text-accent" />{site.phone}</a>
+        <a href={wa} target="_blank" rel="noopener" class="inline-flex min-h-11 items-center gap-3 hover:text-accent"><Icon name="whatsapp" class="size-5 text-whatsapp" />Message us on WhatsApp</a>
+        <a href={`mailto:${site.email}`} class="inline-flex min-h-11 items-center gap-3 hover:text-accent"><Icon name="mail" class="size-5 text-accent" />{site.email}</a>
       </div>
     </div>
     <form data-enquiry data-success={enquiry.success} data-error={enquiry.error} class="rounded-[28px] bg-page p-6 md:p-10" novalidate={false} data-reveal>
