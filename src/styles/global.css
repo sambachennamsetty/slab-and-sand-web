@@ -20,8 +20,12 @@
   --danger: #b3261e;
   --shadow: 22 33 27;
 }
-[data-theme="dark"] {
+/* Night palette. Also used by the hero and the header over it, so the photo always sits on a dark shade. */
+[data-theme="dark"],
+.hero-scope,
+[data-header]:not([data-solid]) {
   color-scheme: dark;
+  color: var(--ink);
   --page: #111915;
   --tint: #1a2520;
   --ink: #e7eee9;
@@ -166,25 +170,46 @@ details[open] .chev {
   }
 }
 
-/* Wash behind the hero text so it reads over the photo; follows day/night.
-   Phones: from the top (text sits over the sky). Tablet and up: from the left. */
+/* Hero photo frame. Phones: a square photo (whole house visible) under the headline.
+   Tablet and up: full-bleed. */
+.hero-photo {
+  left: 0;
+  right: 0;
+  top: 64px;
+  height: min(100vw, 50svh);
+}
+/* Phones: the stage card and the closing line sit just under the photo. */
+.hero-below {
+  top: calc(80px + min(100vw, 50svh));
+}
+/* Dark shade that blends the photo into the hero and keeps the text readable. */
 .hero-wash {
   background: linear-gradient(
     180deg,
-    color-mix(in srgb, var(--page) 94%, transparent) 0%,
-    color-mix(in srgb, var(--page) 80%, transparent) 30%,
-    color-mix(in srgb, var(--page) 35%, transparent) 50%,
-    transparent 62%
+    color-mix(in srgb, var(--page) 88%, transparent) 0%,
+    color-mix(in srgb, var(--page) 62%, transparent) 32%,
+    transparent 56%,
+    transparent 84%,
+    var(--page) 100%
   );
 }
 @media (min-width: 768px) {
+  .hero-photo {
+    inset: 0;
+    height: auto;
+  }
+  .hero-below {
+    top: auto;
+  }
   .hero-wash {
-    background: linear-gradient(
-      100deg,
-      color-mix(in srgb, var(--page) 94%, transparent) 0%,
-      color-mix(in srgb, var(--page) 72%, transparent) 32%,
-      transparent 56%
-    );
+    background:
+      linear-gradient(180deg, color-mix(in srgb, var(--page) 55%, transparent) 0%, transparent 22%),
+      linear-gradient(
+        100deg,
+        color-mix(in srgb, var(--page) 90%, transparent) 0%,
+        color-mix(in srgb, var(--page) 62%, transparent) 32%,
+        transparent 58%
+      );
   }
 }
 
@@ -194,7 +219,7 @@ details[open] .chev {
 [data-theme="dark"] .theme-icon-moon { display: none; }
 
 /* Night: the header sits over a bright sky, so give it a dark glass until it turns solid. */
-[data-theme="dark"] [data-header]:not([data-solid]) {
+[data-header]:not([data-solid]) {
   background: color-mix(in srgb, var(--page) 72%, transparent);
   backdrop-filter: blur(10px);
 }

@@ -8,14 +8,14 @@ import { range, smoothstep, easeOutCubic } from './scroll-math';
 // 0.88–0.95  the stage card steps aside
 // 0.90–0.97  the closing line and button arrive
 const BEATS = { intro: [0, 0.07], build: [0.06, 0.9], cardOut: [0.88, 0.95], finale: [0.9, 0.97] } as const;
-const HOLD = 0.55; // share of each stage spent holding still before the crossfade starts
+const HOLD = 0.72; // share of each stage spent holding still before the crossfade starts
 
 export function initHero() {
   const stage = document.querySelector<HTMLElement>('#build');
   if (!stage) return;
   const frames = [...stage.querySelectorAll<HTMLElement>('[data-frame]')];
   const camera = stage.querySelector<HTMLElement>('[data-camera]')!;
-  const intro = stage.querySelector<HTMLElement>('[data-intro]')!;
+  const intros = [...stage.querySelectorAll<HTMLElement>('[data-intro]')];
   const card = stage.querySelector<HTMLElement>('[data-card]')!;
   const cardBody = card.querySelector<HTMLElement>('[data-card-body]')!;
   const no = card.querySelector<HTMLElement>('[data-no]')!;
@@ -40,9 +40,11 @@ export function initHero() {
     camera.style.transform = `scale(${1.02 + p * 0.08})`;
 
     const introOut = easeOutCubic(range(p, ...BEATS.intro));
-    intro.style.opacity = String(1 - introOut);
-    intro.style.transform = `translate3d(0, ${-introOut * 4}vh, 0)`;
-    intro.style.visibility = introOut >= 1 ? 'hidden' : 'visible';
+    for (const intro of intros) {
+      intro.style.opacity = String(1 - introOut);
+      intro.style.transform = `translate3d(0, ${-introOut * 4}vh, 0)`;
+      intro.style.visibility = introOut >= 1 ? 'hidden' : 'visible';
+    }
 
     const cardIn = easeOutCubic(range(p, 0.03, 0.08));
     const cardOut = range(p, ...BEATS.cardOut);

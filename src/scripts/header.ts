@@ -6,8 +6,10 @@ export function initHeader() {
   const menu = document.querySelector<HTMLElement>('[data-menu]');
   if (!header) return;
   let solid: boolean | null = null;
+  // The header stays on the dark shade while the hero is on screen, then turns solid.
+  const hero = document.querySelector<HTMLElement>('#build');
   onFrame(() => {
-    const next = window.scrollY > 24;
+    const next = hero ? hero.getBoundingClientRect().bottom < 72 : window.scrollY > 24;
     if (next !== solid) {
       solid = next;
       header.toggleAttribute('data-solid', next);
